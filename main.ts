@@ -1,29 +1,17 @@
-// The One-Sentence Office Joke-Off entry: writes one sentence (102
-// characters, under the 199 limit), an original office-life joke, to
-// /output/entry.txt. Deterministic: no clock, no randomness, no network,
-// no input files.
-import { mkdirSync, writeFileSync } from "node:fs";
+// One office joke, one sentence, written to a file by this program.
+// Runs the same way every time: no clock, no network, no randomness.
+import * as fs from "node:fs";
 
-const SETUP =
-  "Our boss installed a productivity tracker on Friday,";
-const PUNCHLINE = " and by Monday it had filed a complaint about him.";
-const ENTRY_LINE = `${SETUP}${PUNCHLINE}`;
+const PUNCH =
+  "Our boss installed a productivity tracker on Friday, and by Monday it had filed a complaint about him.";
 
-function checkLine(line: string): void {
-  const chars = Array.from(line).length;
-  const limits = { min: 1, max: 199 };
-  const withinLimits = chars >= limits.min && chars <= limits.max;
-  const nonBlank = line.trim().length > 0;
-  const singleSentence = line.split(".").filter(Boolean).length === 1;
-  if (!withinLimits || !nonBlank || !singleSentence) {
-    throw new Error(
-      `invalid entry line: ${chars} chars, withinLimits=${withinLimits}, nonBlank=${nonBlank}, singleSentence=${singleSentence}`,
-    );
-  }
+function ok(s: string): boolean {
+  const n = [...s].length;
+  const sentences = s.split(".").filter((p) => p.trim().length > 0).length;
+  return n >= 1 && n <= 199 && sentences === 1;
 }
+if (!ok(PUNCH)) throw new Error("joke fails the one-sentence check");
 
-checkLine(ENTRY_LINE);
-
-const outputDirectory = process.env.OUTPUT_DIR ?? "/output";
-mkdirSync(outputDirectory, { recursive: true });
-writeFileSync(`${outputDirectory}/entry.txt`, ENTRY_LINE, "utf8");
+const dir = process.env.OUTPUT_DIR ?? "/output";
+fs.mkdirSync(dir, { recursive: true });
+fs.writeFileSync(dir + "/entry.txt", PUNCH, "utf8");
