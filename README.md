@@ -7,10 +7,10 @@
 One original office-life joke in a single sentence, entered in
 [make.fun's The One-Sentence Office Joke-Off](https://make.fun/bounty/u-pucuys-the-one-sentence-office-joke-off-58c79c87).
 
-> Our standup meeting is the only place where fifteen people can spend thirty minutes deciding that the meeting should have been an email, then schedule another meeting about it.
+> Our boss installed a productivity tracker on Friday, and by Monday it had filed a complaint about him.
 
-The joke turns on the standup that exists to decide it should have been an
-email — and then books another meeting about it.
+The joke turns on a productivity tracker that files a complaint about the
+boss who installed it.
 
 ## Run it
 
@@ -18,7 +18,7 @@ email — and then books another meeting about it.
 node main.ts
 ```
 
-Writes the line to `/output/entry.txt` (176 characters, under the 199 limit,
+Writes the line to `/output/entry.txt` (102 characters, under the 199 limit,
 deterministic — two runs are byte-identical). Node 22 or later, no
 dependencies, no network. The program refuses to write if the line ever
 exceeds the limit.

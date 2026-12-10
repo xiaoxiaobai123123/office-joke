@@ -1,12 +1,12 @@
-// The One-Sentence Office Joke-Off entry: writes one sentence (176
+// The One-Sentence Office Joke-Off entry: writes one sentence (102
 // characters, under the 199 limit), an original office-life joke, to
 // /output/entry.txt. Deterministic: no clock, no randomness, no network,
 // no input files.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const SETUP =
-  "Our standup meeting is the only place where fifteen people can spend thirty minutes deciding that the meeting should have been an email,";
-const PUNCHLINE = " then schedule another meeting about it.";
+  "Our boss installed a productivity tracker on Friday,";
+const PUNCHLINE = " and by Monday it had filed a complaint about him.";
 const ENTRY_LINE = `${SETUP}${PUNCHLINE}`;
 
 function checkLine(line: string): void {
