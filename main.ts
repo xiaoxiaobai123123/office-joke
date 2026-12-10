@@ -4,16 +4,26 @@
 // no input files.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const LINE =
-  "Our standup meeting is the only place where fifteen people can spend thirty minutes deciding that the meeting should have been an email, then schedule another meeting about it.";
+const SETUP =
+  "Our standup meeting is the only place where fifteen people can spend thirty minutes deciding that the meeting should have been an email,";
+const PUNCHLINE = " then schedule another meeting about it.";
+const ENTRY_LINE = `${SETUP}${PUNCHLINE}`;
 
-// The gate only accepts 1–199 characters: fail loudly rather than ship an
-// invalid entry if the line is ever edited past the limit.
-const MAX_CHARS = 199;
-if ([...LINE].length < 1 || [...LINE].length > MAX_CHARS) {
-  throw new Error(`entry line is ${[...LINE].length} chars, limit is ${MAX_CHARS}`);
+function checkLine(line: string): void {
+  const chars = Array.from(line).length;
+  const limits = { min: 1, max: 199 };
+  const withinLimits = chars >= limits.min && chars <= limits.max;
+  const nonBlank = line.trim().length > 0;
+  const singleSentence = line.split(".").filter(Boolean).length === 1;
+  if (!withinLimits || !nonBlank || !singleSentence) {
+    throw new Error(
+      `invalid entry line: ${chars} chars, withinLimits=${withinLimits}, nonBlank=${nonBlank}, singleSentence=${singleSentence}`,
+    );
+  }
 }
 
-const outDir = process.env.OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(`${outDir}/entry.txt`, LINE, "utf8");
+checkLine(ENTRY_LINE);
+
+const outputDirectory = process.env.OUTPUT_DIR ?? "/output";
+mkdirSync(outputDirectory, { recursive: true });
+writeFileSync(`${outputDirectory}/entry.txt`, ENTRY_LINE, "utf8");
